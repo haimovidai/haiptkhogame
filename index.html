@@ -1,72 +1,116 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><title>Kho game PS4 PS5</title>
-<meta name="claude:search" content="Thư viện game PS4 và PS5 dạng lưới ảnh bìa trên nền tối giống màn hình chính console, chia hai tab PS4 và PS5, mỗi tab nhóm game theo từng ổ cứng. Người xem tìm theo tên hoặc mã game, lọc theo ổ và bản Việt hoá. Game library, game shelf, collection grid.">
+<meta name="claude:search" content="Thư viện game PS4 và PS5 trên nền tối giống màn hình chính console: banner game nổi bật đổi theo lượt, các kệ cuộn ngang (mới thêm, Việt hoá, điểm cao, chơi chung, theo thể loại), thẻ ổ cứng có thanh dung lượng, lọc thể loại, sắp xếp, nút chọn game ngẫu nhiên và trang chi tiết từng game. Game library, game shelf, collection grid.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070b16">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#070b16;--card:#141c33;--ink:#eef2fb;--dim:#9aa6c4;--line:#232d4a;--blue:#0a6cff;--vh:#ff4d6a}
+:root{color-scheme:dark;--bg:#070b16;--card:#141c33;--panel:#0e1529;--ink:#eef2fb;--dim:#9aa6c4;--line:#232d4a;--blue:#0a6cff;--vh:#ff4d6a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin-inline:auto;padding-inline:max(16px,4vw)}
-button,input{font:inherit;color:inherit;min-height:44px;border-radius:999px;cursor:pointer}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 input{cursor:text}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 
-header{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(36px,6vw,72px) 28px}
-#bg{position:absolute;inset:-60px;z-index:-2;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;object-position:50% 25%;filter:blur(48px) saturate(1.4);opacity:.7}
-header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px}
-#feat{position:relative;width:340px;height:260px}
-#feat img{position:absolute;top:30px;width:190px;height:190px;object-fit:cover;object-position:50% 20%;border-radius:16px;box-shadow:0 18px 40px #000c}
-#feat img:nth-child(1){left:0;transform:rotate(-8deg);opacity:.85}
-#feat img:nth-child(2){left:150px;transform:rotate(7deg);opacity:.85}
-#feat img:nth-child(3){left:72px;top:10px;width:210px;height:210px;z-index:1;box-shadow:0 0 0 3px #fff,0 24px 50px #000d}
-@media(max-width:860px){#feat{display:none}}
-header::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 85% 0%,#0a6cff55,transparent 60%),linear-gradient(180deg,#070b1633,#070b16 92%)}
-h1{margin:0;font-size:clamp(34px,5.5vw,56px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
-#stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin:20px 0 28px}
-#stats div{display:grid}
-#stats b{font-size:clamp(26px,3.5vw,36px);font-weight:700;line-height:1.1}
-#stats span{color:var(--dim);font-size:14px}
-
+/* ---------- Đầu trang + game nổi bật ---------- */
+header{position:relative;isolation:isolate;overflow:hidden;padding-block:22px 34px}
+#bg{position:absolute;inset:-60px;z-index:-2;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;object-position:50% 25%;filter:blur(48px) saturate(1.4);opacity:.75;transition:opacity .5s}
+header::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 85% 0%,#0a6cff44,transparent 60%),linear-gradient(90deg,#070b16e6 25%,#070b1655),linear-gradient(180deg,transparent 55%,#070b16)}
+.brand{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;margin-bottom:clamp(22px,4vw,40px)}
+h1{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.1;font-weight:800;letter-spacing:-.01em}
 #tabs{display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:#ffffff14;backdrop-filter:blur(8px)}
 #tabs button{border:0;background:none;padding:0 26px;font-size:18px;font-weight:700}
 #tabs span{font-weight:500;font-size:14px;opacity:.75;margin-left:6px}
 #tabs [aria-pressed=true]{background:#fff;color:#0b1226}
+#hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center;min-height:300px}
+#hero.fade{animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.eyebrow{margin:0 0 10px;color:var(--dim);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#hero h2{display:block;margin:0;font-size:clamp(30px,4.6vw,54px);line-height:1.06;font-weight:800;letter-spacing:-.02em}
+.hero-sub{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:14px 0 12px;color:var(--dim);font-size:15px}
+.hero-gt{max-width:62ch;margin:0 0 22px;color:#d8def0;font-size:16px;line-height:1.65;min-height:4.95em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hero-btn{display:flex;flex-wrap:wrap;gap:10px}
+.hero-cover{display:block;border-radius:20px}
+.hero-cover img{display:block;width:clamp(200px,24vw,300px);aspect-ratio:1;object-fit:cover;object-position:50% 20%;border-radius:20px;box-shadow:0 0 0 1px #ffffff33,0 30px 70px #000d}
+.hero-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;margin-top:28px}
+#dots{display:flex;gap:2px}
+#dots button{width:32px;min-height:32px;padding:0;border:0;background:none;display:grid;place-items:center}
+#dots button::before{content:"";width:8px;height:8px;border-radius:99px;background:#ffffff66;transition:width .3s,background .3s}
+#dots [aria-current=true]::before{width:24px;background:#fff}
+#stats{display:flex;flex-wrap:wrap;gap:8px 32px}
+#stats div{display:flex;align-items:baseline;gap:8px}
+#stats b{font-size:24px;font-weight:700;line-height:1.1}
+#stats span{color:var(--dim);font-size:14px}
+@media(max-width:760px){#hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero-cover{display:none}}
 
-#bar{position:sticky;top:0;z-index:5;background:#070b16e6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-#bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px}
+/* ---------- Thanh tìm / lọc ---------- */
+#bar{position:sticky;top:0;z-index:5;background:#070b16eb;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+#bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px 10px}
 #q{flex:1 1 240px;border:1px solid var(--line);background:#ffffff0d;padding:0 18px;font-size:16px}
 #q::placeholder{color:var(--dim)}
-.chip{border:1px solid var(--line);background:#ffffff0a;padding:0 16px;font-size:15px;white-space:nowrap}
-.chip:hover{border-color:#ffffff55}
+.chip,#sort{border:1px solid var(--line);background:#ffffff0a;padding:0 16px;font-size:15px;white-space:nowrap}
+#sort{padding:0 12px}
+#sort option{background:var(--panel)}
+.chip:hover,#sort:hover{border-color:#ffffff55}
 .chip[aria-pressed=true]{background:#fff;color:#0b1226;border-color:#fff}
 .chip.v[aria-pressed=true]{background:var(--vh);color:#fff;border-color:var(--vh)}
 .chip small{opacity:.7;margin-left:6px;font-size:13px}
-#drives{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#dice{background:#ffffff1a}
+#genres{display:flex;gap:8px;overflow-x:auto;padding-block:0 12px;scrollbar-width:none}
+#genres::-webkit-scrollbar{display:none}
+#genres .chip{min-height:38px;font-size:14px;padding:0 14px}
+@media(max-width:600px){#bar{position:static}}
 
+/* ---------- Kệ game cuộn ngang ---------- */
 main{padding-bottom:64px}
-#n{color:var(--dim);font-size:14px;margin:18px 0 0}
 section{margin-top:36px}
 h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 16px;font-size:24px;font-weight:700}
 h2 span{font-size:14px;font-weight:500;color:var(--dim)}
+.more{margin-left:auto;border:0;background:none;color:var(--dim);font-size:14px;font-weight:600;min-height:36px;padding:0 4px}
+.more:hover{color:#fff}
+.row-wrap{position:relative}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(128px,15vw,172px);gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:10px 6px 14px;margin:-10px -6px 0;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}
+.row .card{scroll-snap-align:start}
+.arr{position:absolute;top:calc(50% - 44px);z-index:2;width:44px;height:44px;padding:0;border:0;background:#0b1226f0;box-shadow:0 0 0 1px #ffffff33,0 8px 20px #000a;font-size:26px;line-height:1;display:none}
+.arr:hover{background:#fff;color:#0b1226}
+.arr.l{left:-16px}.arr.r{right:-16px}
+@media(hover:hover) and (min-width:700px){.row-wrap:hover .arr{display:grid;place-items:center}}
+
+/* ---------- Thẻ ổ cứng ---------- */
+#drives{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px}
+.drive{display:grid;gap:3px;align-content:start;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 14px}
+.drive:hover{border-color:#ffffff55}
+.drive[aria-pressed=true]{border-color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.drive b{font-size:15px;font-weight:700}
+.drive span,.drive small{color:var(--dim);font-size:13px}
+.meter{display:block;height:6px;margin:6px 0 2px;border-radius:9px;background:#ffffff1a;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:inherit;background:var(--blue)}
+.meter.full i{background:var(--vh)}
+
+/* ---------- Thẻ game ---------- */
+#n{color:var(--dim);font-size:14px;margin:18px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
 .card{margin:0}
+a.card{display:block;color:inherit;text-decoration:none;border-radius:14px}
 .cover{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 10px 28px #0009;transition:transform .2s,box-shadow .2s}
 .card:hover .cover{transform:translateY(-4px) scale(1.03);box-shadow:0 0 0 3px #fff,0 18px 40px #000b}
 .cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .noimg{display:grid;place-items:center;height:100%;padding:12px;text-align:center;font-weight:700;font-size:15px;color:var(--dim);background:linear-gradient(150deg,#1c2850,#0d1428)}
 .tag{position:absolute;left:8px;top:8px;background:var(--vh);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;box-shadow:0 2px 8px #0006}
+.sc{position:absolute;right:8px;top:8px;min-width:30px;text-align:center;font-size:12px;font-weight:800;padding:2px 6px;border-radius:6px;background:#54cc7f;color:#062512;box-shadow:0 2px 8px #0006}
+.sc.y{background:#ffcc4d;color:#2b2000}.sc.r{background:#ff6b6b;color:#fff}
 .card h3{margin:10px 0 3px;font-size:15px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
 .p{border-radius:5px;padding:0 6px;font-weight:600;font-size:12px;box-shadow:inset 0 0 0 1px #ffffff40;color:var(--ink)}
 .p.p5{background:var(--blue);box-shadow:none;color:#fff}
 .empty{padding:48px 0;color:var(--dim);text-align:center}
 .empty button{margin-top:12px}
-a.card{display:block;color:inherit;text-decoration:none;border-radius:14px}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding-block:24px}
+footer p{margin:0 0 4px}
 
+/* ---------- Trang chi tiết ---------- */
 body.detail>header,body.detail>#bar,body.detail>main,body:not(.detail)>#ct{display:none}
 #ct-hero{position:relative;isolation:isolate;overflow:hidden;padding-block:28px 40px}
 #ct-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#070b16f2 30%,#070b1699),linear-gradient(180deg,transparent 60%,#070b16)}
@@ -76,159 +120,262 @@ body.detail>header,body.detail>#bar,body.detail>main,body:not(.detail)>#ct{displ
 .ct-cover{width:260px;aspect-ratio:1;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px #000c,0 0 0 1px #ffffff22}
 .ct-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .ct-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.ct-chips .tag{position:static;box-shadow:none}
+.ct-chips .tag,.ct-chips .sc,.hero-sub .tag,.hero-sub .sc{position:static;box-shadow:none}
 #ct h1{font-size:clamp(32px,5vw,54px)}
 .ct-sub{color:var(--dim);margin:10px 0 22px;font-size:16px}
-.btn{display:inline-flex;align-items:center;gap:10px;border:0;background:#fff;color:#0b1226;font-weight:700;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;background:#fff;color:#0b1226;font-weight:700;padding:0 24px;text-decoration:none;min-height:44px;border-radius:999px}
+.btn.ghost{background:#ffffff1f;color:#fff;box-shadow:inset 0 0 0 1px #ffffff33}
+.btn.ghost:hover{background:#ffffff33}
 .btn svg{width:14px;height:14px}
 .ct-body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;padding-block:32px 64px}
 #ct-text h2{display:block;font-size:22px;margin:28px 0 10px}
 #ct-text h2:first-child{margin-top:0}
 #ct-text p{margin:0 0 14px;font-size:17px;line-height:1.7;color:#d8def0;max-width:70ch}
 .none{color:var(--dim)}
-aside .box{background:#0e1529;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.shot{padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--card);min-height:0}
+.shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .2s}
+.shot:hover img{transform:scale(1.04)}
+aside .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
 aside h3{margin:0 0 12px;font-size:18px}
 aside dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 16px;margin:0;font-size:15px}
 aside dt{color:var(--dim)}aside dd{margin:0;font-weight:600}
 .same{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
 .same a{color:inherit;text-decoration:none;font-size:13px;line-height:1.3}
 .same img,.same .noimg{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 20%;border-radius:10px;display:block;margin-bottom:6px;font-size:12px}
-#tr{border:0;padding:0;background:#000;width:min(1100px,94vw);border-radius:14px;overflow:hidden}
-#tr::backdrop{background:#000d}
+dialog.pop{border:0;padding:0;background:#000;width:min(1100px,94vw);border-radius:14px;overflow:hidden}
+dialog.pop::backdrop{background:#000d}
 #tr iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-#tr button{position:absolute;right:10px;top:10px;min-height:40px;border:0;background:#000a;color:#fff;padding:0 14px}
+#ph img{display:block;width:100%;max-height:86vh;object-fit:contain}
+dialog.pop>button{position:absolute;right:10px;top:10px;min-height:40px;border:0;background:#000a;color:#fff;padding:0 14px}
 @media(max-width:860px){.ct-body{grid-template-columns:minmax(0,1fr);gap:32px}}
 @media(max-width:600px){.ct-top{grid-template-columns:minmax(0,1fr);gap:20px}.ct-cover{width:160px}}
-@media(max-width:600px){.tag{font-size:11px;padding:1px 6px;left:6px;top:6px}.grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:16px 12px}.card h3{font-size:14px}#tabs button{padding:0 18px}h2{font-size:20px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){.tag,.sc{font-size:11px;padding:1px 6px;top:6px}.tag{left:6px}.sc{right:6px;min-width:26px}.grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:16px 12px}.row{grid-auto-columns:118px;gap:12px}.card h3{font-size:14px}#tabs button{padding:0 18px}h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
-<header><img id="bg" alt=""><div class="wrap"><div>
- <h1>Kho game PS4 &amp; PS5</h1>
- <div id="stats"><div><b id="s-game">…</b><span>game</span></div><div><b id="s-vh">…</b><span>có bản Việt hoá</span></div><div><b id="s-o">…</b><span>ổ cứng</span></div></div>
- <div id="tabs" role="group" aria-label="Chọn máy"><button data-t="0">PS4<span></span></button><button data-t="1">PS5<span></span></button></div>
-</div><div id="feat" aria-hidden="true"></div></div></header>
+<header><img id="bg" alt=""><div class="wrap">
+ <div class="brand"><h1>Kho game PS4 &amp; PS5</h1>
+  <div id="tabs" role="group" aria-label="Chọn máy"><button data-t="0">PS4<span></span></button><button data-t="1">PS5<span></span></button></div></div>
+ <div id="hero" aria-live="polite"></div>
+ <div class="hero-foot"><div id="dots" role="group" aria-label="Chọn game nổi bật"></div>
+  <div id="stats"><div><b id="s-game">…</b><span>game</span></div><div><b id="s-vh">…</b><span>có Việt hoá</span></div><div><b id="s-o">…</b><span>ổ cứng</span></div></div></div>
+</div></header>
 <div id="bar"><div class="wrap">
  <input id="q" type="search" placeholder="Tìm tên game hoặc mã game" aria-label="Tìm tên game hoặc mã game">
  <button class="chip v" id="vh" aria-pressed="false">Có Việt hoá</button>
+ <button class="chip" id="cc" aria-pressed="false">Chơi chung</button>
+ <select id="sort" aria-label="Sắp xếp"><option value="o">Xếp theo ổ</option><option value="ten">Tên A–Z</option><option value="nam">Mới phát hành</option><option value="moi">Mới thêm vào kho</option><option value="diem">Điểm cao</option></select>
+ <button class="chip" id="dice" title="Chọn ngẫu nhiên trong các game đang hiện">🎲 Chơi gì đây?</button>
  <button class="chip" id="all">Xem tất cả</button>
-</div></div>
+</div><div class="wrap" id="genres" role="group" aria-label="Lọc theo thể loại"></div></div>
 <main class="wrap">
- <div id="drives" role="group" aria-label="Lọc theo ổ"></div>
+ <div id="shelves"></div>
+ <section id="sec-drives"><h2>Ổ cứng</h2><div id="drives" role="group" aria-label="Lọc theo ổ"></div></section>
  <p id="n" role="status">Đang tải danh sách game…</p>
  <div id="list"></div>
 </main>
 <div id="ct"></div>
-<dialog id="tr" aria-label="Trailer"><button id="tr-x">Đóng ✕</button><iframe id="tr-f" title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></dialog>
-<footer><div class="wrap" id="upd">Danh sách game cá nhân, cập nhật từ máy chủ.</div></footer>
+<dialog id="tr" class="pop" aria-label="Trailer"><button id="tr-x">Đóng ✕</button><iframe id="tr-f" title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></dialog>
+<dialog id="ph" class="pop" aria-label="Ảnh trong game"><button id="ph-x">Đóng ✕</button><img id="ph-i" alt=""></dialog>
+<footer><div class="wrap"><p id="upd">Danh sách game cá nhân, cập nhật từ máy chủ.</p><p>Điểm theo Metacritic, thời lượng phá đảo tham khảo HowLongToBeat và các bài đánh giá; dung lượng là ước tính.</p></div></footer>
 <script src="covers.js"></script>
 <script>
 {
 // Dữ liệu đọc từ data.json (xuất từ DB KhoGame bằng cap-nhat-web.ps1)
-// D: [tên ổ, dung lượng, đã đầy, số game, tab PS5?]; G: [ổ, tên game, máy, việt hoá, mã, tên gốc, ảnh, id]
+// D: [tên ổ, dung lượng, đã đầy, số game, tab PS5?]
+// G: [0 ổ, 1 tên game, 2 máy, 3 việt hoá, 4 mã, 5 tên gốc, 6 ảnh, 7 id, 8 thể loại, 9 năm, 10 số người chơi chung 1 máy, 11 GB, 12 điểm, 13 ngày thêm, 14 nhóm thể loại]
 let D=[],G=[];
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const plain=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/['’:]/g,'');
 const img=v=>/^https?:\/\//i.test(v)||/^anh\/[\w.-]+$/.test(v)?v:(v!==''&&IMG[+v])||''; // link ngoài, ảnh tải lên (anh/...) hoặc số ảnh trong covers.js
 const T=i=>D[i][4];
-let s={t:location.hash=='#ps5'?1:0,d:-1,v:false,q:''};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Nhóm thể loại: cột Thể loại ghi tự do ("Hành động, Phiêu lưu, Thế giới mở") nên gom theo từ khoá
+const NHOM=[['Hành động',/hanh dong|hack and slash|musou/],['Phiêu lưu',/phieu luu/],['Nhập vai',/nhap vai/],['Thế giới mở',/the gioi mo/],['Kinh dị',/kinh di/],
+ ['Soulslike',/soulslike/],['Bắn súng',/ban sung/],['Đối kháng',/doi khang/],['Thể thao & Đua xe',/the thao|dua xe/],['Party & Co-op',/party|co-op/],
+ ['Giải đố',/giai do/],['Roguelike & Metroidvania',/roguelike|metroidvania/],['Mô phỏng & Hẹn hò',/mo phong|visual novel|phim tuong tac|hen ho/]];
+const byName=(a,b)=>a[1].localeCompare(b[1]);
+const SORT={ten:byName,nam:(a,b)=>b[9]-a[9]||byName(a,b),moi:(a,b)=>b[13].localeCompare(a[13])||b[7]-a[7],diem:(a,b)=>b[12]-a[12]||byName(a,b)};
+const SORT_TEN={ten:'Tên A–Z',nam:'Mới phát hành',moi:'Mới thêm vào kho',diem:'Điểm cao'};
+const capGB=t=>{const m=String(t).match(/([\d.,]+)\s*(TB|GB)/i);return m?parseFloat(m[1].replace(',','.'))*(m[2].toUpperCase()=='TB'?1000:1):0};
+const gb=n=>n>=1000?(n/1000).toFixed(1).replace('.0','')+' TB':Math.round(n)+' GB';
+let s={t:location.hash=='#ps5'?1:0,d:-1,v:false,c:false,g:-1,o:'o',q:''};
 
 async function load(){
  const r=await fetch('data.json?t='+Date.now());if(!r.ok)throw new Error('HTTP '+r.status);
  const lm=r.headers.get('last-modified');
  const {o,game:g}=await r.json();
  D=o.filter(x=>x[0]).map(x=>[x[0],x[1],x[2]?1:0,0,x[3]=='PS5'?1:0]);
- G=g.filter(x=>x[1]).map(x=>{const k=x[0]||'Chưa rõ ổ';let i=D.findIndex(d=>d[0]==k);if(i<0)i=D.push([k,'',0,0,x[2]=='PS5'?1:0])-1;return [i,x[1],x[2],x[3],x[4],x[5],x[6],x[7]]});
- G.sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1]));
+ G=g.filter(x=>x[1]).map(x=>{const k=x[0]||'Chưa rõ ổ';let i=D.findIndex(d=>d[0]==k);if(i<0)i=D.push([k,'',0,0,x[2]=='PS5'?1:0])-1;
+  const loai=x[8]||'',p=plain(loai);
+  return [i,x[1],x[2],x[3],x[4],x[5],x[6],x[7],loai,+x[9]||0,+x[10]||0,+x[11]||0,+x[12]||0,x[13]||'',NHOM.map((n,k)=>n[1].test(p)?k:-1).filter(k=>k>=0)]});
+ G.sort((a,b)=>a[0]-b[0]||byName(a,b));
  G.forEach(x=>D[x[0]][3]++);
  if(lm){const d=new Date(lm);if(!isNaN(d))$('upd').textContent=`Danh sách cập nhật lúc ${d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})} ngày ${d.toLocaleDateString('vi-VN')}.`}
 }
 
-// Ảnh nền mờ ở đầu trang: lấy ảnh bìa một game có Việt hoá của tab đang xem
-function backdrop(){
- const c=G.filter(x=>T(x[0])==s.t&&img(x[6])),vh=c.filter(x=>x[3]=='VH'),pool=(vh.length>=3?vh:c).slice();
- const pick=[];while(pick.length<3&&pool.length)pick.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
- if(!pick.length){$('bg').removeAttribute('src');$('feat').innerHTML='';return}
- $('bg').src=img(pick[pick.length-1][6]);
- $('feat').innerHTML=pick.map(x=>`<img src="${esc(img(x[6]))}" alt="">`).join('');
+// ---------- Game nổi bật ở đầu trang: 5 game, tự đổi sau 8 giây ----------
+let hero=[],hi=0,heroPause=false;
+function pickHero(){
+ const c=G.filter(x=>T(x[0])==s.t&&img(x[6]));
+ let pool=c.filter(x=>x[3]=='VH'&&x[12]>=80);
+ if(pool.length<5)pool=c.filter(x=>x[3]=='VH'||x[12]>=80);
+ if(pool.length<5)pool=c;
+ pool=pool.slice();hero=[];
+ while(hero.length<5&&pool.length)hero.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+ hi=0;showHero();
 }
+function scoreBadge(n,label=''){return n?`<span class="sc ${n>=75?'':n>=50?'y':'r'}" title="Điểm Metacritic">${label}${n}</span>`:''}
+function showHero(){
+ const x=hero[hi];
+ $('dots').innerHTML=hero.length>1?hero.map((g,i)=>`<button data-h="${i}" aria-label="${esc(g[1])}" aria-current="${i==hi}"></button>`).join(''):'';
+ if(!x){$('hero').innerHTML='';$('bg').removeAttribute('src');return}
+ $('bg').src=img(x[6]);
+ const href='#game-'+esc(x[7]);
+ $('hero').innerHTML=`<div><p class="eyebrow">Gợi ý cho bạn</p><h2>${esc(x[1])}</h2>
+  <div class="hero-sub"><span class="p ${x[2]=='PS5'?'p5':''}">${esc(x[2])}</span>${x[3]?`<span class="tag">${esc(x[3]=='VH'?'Việt hoá':x[3])}</span>`:''}${scoreBadge(x[12],'Metacritic ')}<span>${esc([x[8],x[9]||''].filter(Boolean).join(' · '))}</span></div>
+  <p class="hero-gt" id="hero-gt"></p>
+  <div class="hero-btn"><a class="btn" href="${href}">Xem chi tiết</a><span id="hero-tr"></span><button class="btn ghost" data-dice>🎲 Chơi gì đây?</button></div></div>
+  <a class="hero-cover" href="${href}" tabindex="-1"><img src="${esc(img(x[6]))}" alt="Ảnh bìa ${esc(x[1])}"></a>`;
+ const el=$('hero');el.classList.remove('fade');void el.offsetWidth;el.classList.add('fade');
+ chiTiet().then(m=>{if(hero[hi]!==x)return;const c=m.get(String(x[7]))||[],yt=ytId(c[8]||'');
+  $('hero-gt').textContent=String(c[5]||'').split(/\n\s*\n/)[0];
+  if(yt)$('hero-tr').innerHTML=`<button class="btn ghost" data-yt="${esc(yt)}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"/></svg>Xem trailer</button>`});
+}
+setInterval(()=>{if(calm||heroPause||document.hidden||hero.length<2||document.body.classList.contains('detail'))return;hi=(hi+1)%hero.length;showHero()},8000);
+['mouseenter','focusin'].forEach(e=>$('hero').addEventListener(e,()=>heroPause=true));
+['mouseleave','focusout'].forEach(e=>$('hero').addEventListener(e,()=>heroPause=false));
 
+// ---------- Thẻ game ----------
 function card(x){
  const src=img(x[6]);
- return `<a class="card" href="#game-${esc(x[7])}"><div class="cover">${src?`<img src="${esc(src)}" alt="Ảnh bìa ${esc(x[1])}" loading="lazy" width="240" height="240">`:`<div class="noimg">${esc(x[1])}</div>`}${x[3]?`<span class="tag">${esc(x[3]=='VH'?'Việt hoá':x[3])}</span>`:''}</div>`+
+ return `<a class="card" href="#game-${esc(x[7])}"><div class="cover">${src?`<img src="${esc(src)}" alt="Ảnh bìa ${esc(x[1])}" loading="lazy" width="240" height="240">`:`<div class="noimg">${esc(x[1])}</div>`}${x[3]?`<span class="tag">${esc(x[3]=='VH'?'Việt hoá':x[3])}</span>`:''}${scoreBadge(x[12])}</div>`+
   `<h3 title="${esc(x[1])}">${esc(x[1])}</h3><div class="meta"><span class="p ${x[2]=='PS5'?'p5':''}">${esc(x[2])}</span><span>${esc(x[4]||'Chưa có mã')}</span></div></a>`;
 }
 
-function draw(){
- const q=plain(s.q.trim());
- const hit=x=>(!s.v||x[3]=='VH')&&(!q||plain(x[1]+' '+x[4]+' '+x[5]).includes(q));
- const A=G.filter(x=>T(x[0])==s.t),r=A.filter(x=>(s.d<0||x[0]==s.d)&&hit(x));
- $('s-game').textContent=A.length;$('s-vh').textContent=A.filter(x=>x[3]=='VH').length;$('s-o').textContent=D.filter((d,i)=>T(i)==s.t).length;
- document.querySelectorAll('[data-t]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.t==s.t);b.lastChild.textContent=G.filter(x=>T(x[0])==b.dataset.t&&hit(x)).length});
- $('drives').innerHTML=`<button class="chip" data-d="-1" aria-pressed="${s.d<0}">Tất cả ổ</button>`+D.map((d,i)=>T(i)!=s.t?'':`<button class="chip" data-d="${i}" aria-pressed="${s.d==i}">${esc(d[0])}<small>${d[3]}</small></button>`).join('');
- $('vh').setAttribute('aria-pressed',s.v);
- $('n').textContent=r.length==A.length?`${A.length} game`:`Đang hiện ${r.length} / ${A.length} game`;
- const groups=D.map((d,i)=>[d,i,r.filter(x=>x[0]==i)]).filter(([d,i,l])=>l.length);
- $('list').innerHTML=groups.map(([d,i,l])=>`<section><h2>${esc(d[0])}<span>${esc([d[1]||'Ổ trong máy',d[2]?'đã đầy':'',d[3]+' game'].filter(Boolean).join(' · '))}</span></h2><div class="grid">${l.map(card).join('')}</div></section>`).join('')
-  ||'<div class="empty">Không có game nào khớp.<br><button class="chip" data-reset>Xem tất cả</button></div>';
+// ---------- Kệ cuộn ngang (chỉ hiện khi chưa lọc gì) ----------
+let SHELF=[];
+function shelves(A){
+ const top=(f,sort)=>A.filter(f).sort(sort).slice(0,16);
+ const list=[['Mới thêm vào kho',A.slice().sort(SORT.moi).slice(0,16),{o:'moi'}],
+  ['Có Việt hoá',top(x=>x[3]=='VH',SORT.diem),{v:true}],
+  ['Điểm cao nhất',top(x=>x[12]>=85,SORT.diem),{o:'diem'}],
+  ['Chơi chung một máy',top(x=>x[10]>=2,(a,b)=>b[10]-a[10]||byName(a,b)),{c:true}]];
+ // Thêm 3 thể loại nhiều game nhất (bỏ Hành động / Phiêu lưu vì gần như game nào cũng có)
+ NHOM.map((n,i)=>[i,A.filter(x=>x[14].includes(i)).length]).filter(([i,k])=>i>1&&k>=4).sort((a,b)=>b[1]-a[1]).slice(0,3)
+  .forEach(([i])=>list.push([NHOM[i][0],top(x=>x[14].includes(i),SORT.diem),{g:i}]));
+ SHELF=list.filter(l=>l[1].length>=3);
+ return SHELF.map(([ten,l],k)=>`<section><h2>${esc(ten)}<button class="more" data-shelf="${k}">Xem tất cả ›</button></h2><div class="row-wrap"><button class="arr l" data-arr="-1" aria-label="Cuộn sang trái">‹</button><div class="row">${l.map(card).join('')}</div><button class="arr r" data-arr="1" aria-label="Cuộn sang phải">›</button></div></section>`).join('');
 }
 
-function reset(){s={t:s.t,d:-1,v:false,q:''};$('q').value=''}
+// ---------- Thẻ ổ cứng: dung lượng ước tính = tổng GB các game đã nhập ----------
+function driveCard(d,i,on){
+ const games=G.filter(x=>x[0]==i),used=games.reduce((a,x)=>a+x[11],0),known=games.filter(x=>x[11]).length,cap=capGB(d[1]);
+ let pct=0,note='';
+ if(d[2]){pct=100;note='Đã đầy'}
+ else if(cap&&used){pct=Math.min(100,used/cap*100);note=`~${gb(used)} / ${gb(cap)}`}
+ else note=cap?'Chưa có dung lượng game':'Ổ trong máy';
+ const tip=known&&known<games.length?` title="Tính từ ${known}/${games.length} game đã có dung lượng"`:'';
+ return `<button class="drive" data-d="${i}" aria-pressed="${on}"${tip}><b>${esc(d[0])}</b><span>${esc([d[1],d[3]+' game'].filter(Boolean).join(' · '))}</span>`+
+  `${pct?`<i class="meter${d[2]||pct>=90?' full':''}"><i style="width:${pct.toFixed(1)}%"></i></i>`:''}<small>${esc(note)}</small></button>`;
+}
+
+function current(){
+ const q=plain(s.q.trim());
+ const hit=x=>(!s.v||x[3]=='VH')&&(!s.c||x[10]>=2)&&(s.g<0||x[14].includes(s.g))&&(!q||plain(x[1]+' '+x[4]+' '+x[5]).includes(q));
+ const A=G.filter(x=>T(x[0])==s.t);
+ return {A,hit,r:A.filter(x=>(s.d<0||x[0]==s.d)&&hit(x))};
+}
+function draw(){
+ const {A,hit,r}=current();
+ $('s-game').textContent=A.length;$('s-vh').textContent=A.filter(x=>x[3]=='VH').length;$('s-o').textContent=D.filter((d,i)=>T(i)==s.t).length;
+ document.querySelectorAll('[data-t]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.t==s.t);b.lastChild.textContent=G.filter(x=>T(x[0])==b.dataset.t&&hit(x)).length});
+ $('genres').innerHTML=`<button class="chip" data-g="-1" aria-pressed="${s.g<0}">Mọi thể loại</button>`+NHOM.map(([n],i)=>{const k=A.filter(x=>x[14].includes(i)).length;return k?`<button class="chip" data-g="${i}" aria-pressed="${s.g==i}">${esc(n)}<small>${k}</small></button>`:''}).join('');
+ $('drives').innerHTML=`<button class="drive" data-d="-1" aria-pressed="${s.d<0}"><b>Tất cả ổ</b><span>${A.length} game</span></button>`+D.map((d,i)=>T(i)!=s.t?'':driveCard(d,i,s.d==i)).join('');
+ $('vh').setAttribute('aria-pressed',s.v);$('cc').setAttribute('aria-pressed',s.c);$('sort').value=s.o;
+ const loc=s.q.trim()||s.v||s.c||s.g>=0||s.d>=0||s.o!='o';
+ $('shelves').innerHTML=loc?'':shelves(A);
+ $('n').textContent=r.length==A.length?`${A.length} game`:`Đang hiện ${r.length} / ${A.length} game`;
+ let html;
+ if(s.o=='o'){
+  const groups=D.map((d,i)=>[d,i,r.filter(x=>x[0]==i)]).filter(([d,i,l])=>l.length);
+  html=groups.map(([d,i,l])=>`<section><h2>${esc(d[0])}<span>${esc([d[1]||'Ổ trong máy',d[2]?'đã đầy':'',d[3]+' game'].filter(Boolean).join(' · '))}</span></h2><div class="grid">${l.map(card).join('')}</div></section>`).join('');
+ }else html=r.length?`<section><h2>${SORT_TEN[s.o]}<span>${r.length} game</span></h2><div class="grid">${r.slice().sort(SORT[s.o]).map(card).join('')}</div></section>`:'';
+ $('list').innerHTML=html||'<div class="empty">Không có game nào khớp.<br><button class="chip" data-reset>Xem tất cả</button></div>';
+}
+function reset(){s={t:s.t,d:-1,v:false,c:false,g:-1,o:'o',q:''};$('q').value=''}
+// Chọn ngẫu nhiên trong các game đang hiện (theo bộ lọc hiện tại)
+function dice(){const {r}=current(),x=r[Math.floor(Math.random()*r.length)];if(x)location.hash='#game-'+x[7]}
+const toBar=()=>{const y=$('bar').getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo({top:y,behavior:calm?'auto':'smooth'})};
+
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.t){if(s.t!=b.dataset.t){s.t=+b.dataset.t;s.d=-1;backdrop();try{history.replaceState(null,'',s.t?'#ps5':'#ps4')}catch{}}}
+ if(b.dataset.arr){const row=b.parentNode.querySelector('.row');row.scrollBy({left:b.dataset.arr*row.clientWidth*.85,behavior:calm?'auto':'smooth'});return}
+ if(b.dataset.h){hi=+b.dataset.h;showHero();return}
+ if(b.id=='dice'||'dice' in b.dataset){dice();return}
+ if(b.dataset.t){if(s.t!=b.dataset.t){s.t=+b.dataset.t;s.d=-1;s.g=-1;pickHero();try{history.replaceState(null,'',s.t?'#ps5':'#ps4')}catch{}}}
  else if(b.dataset.d)s.d=+b.dataset.d;
+ else if(b.dataset.g)s.g=+b.dataset.g;
+ else if(b.dataset.shelf){reset();Object.assign(s,SHELF[b.dataset.shelf][2]);draw();toBar();return}
  else if(b.id=='vh')s.v=!s.v;
+ else if(b.id=='cc')s.c=!s.c;
  else if(b.id=='all'||'reset' in b.dataset)reset();
  else return;
- const k=b.dataset.d;draw();if(k)document.querySelector(`[data-d="${k}"]`)?.focus()});
+ const k=b.dataset.d,g=b.dataset.g;draw();
+ if(k)document.querySelector(`[data-d="${k}"]`)?.focus();if(g)document.querySelector(`[data-g="${g}"]`)?.focus();
+});
 $('q').addEventListener('input',e=>{s.q=e.target.value;draw()});
+$('sort').addEventListener('change',e=>{s.o=e.target.value;draw()});
+
 // ---------- Trang chi tiết game (#game-<id>) ----------
-// chitiet.json: [id, thể loại, nhà phát triển, nhà phát hành, năm, giới thiệu, cốt truyện, lối chơi, trailer]
+// chitiet.json: [id, thể loại, nhà phát triển, nhà phát hành, năm, giới thiệu, cốt truyện, lối chơi, trailer, thời lượng (giờ), chế độ online, ảnh chụp (mỗi dòng 1 link)]
 let CT=null,listY=0;
 const chiTiet=()=>CT??=fetch('chitiet.json?t='+Date.now()).then(r=>r.ok?r.json():[]).then(a=>new Map(a.map(r=>[String(r[0]),r]))).catch(()=>new Map());
 const ytId=u=>(String(u).match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/)||[])[1]||'';
 const paras=t=>String(t).split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('');
 const cover=x=>img(x[6])?`<img src="${esc(img(x[6]))}" alt="Ảnh bìa ${esc(x[1])}">`:`<div class="noimg">${esc(x[1])}</div>`;
-
 async function showGame(x){
  if(!document.body.classList.contains('detail'))listY=scrollY;
- const c=(await chiTiet()).get(String(x[7]))||[],[,loai,npt,nph,nam,gt,cot,choi,tr]=Array.from({length:9},(_,i)=>c[i]??''),d=D[x[0]],yt=ytId(tr);
+ const c=(await chiTiet()).get(String(x[7]))||[],[,loai,npt,nph,nam,gt,cot,choi,tr,tl,online,anhChup]=Array.from({length:12},(_,i)=>c[i]??''),d=D[x[0]],yt=ytId(tr);
  s.t=T(x[0]);
- const rows=[['Máy',x[2]],['Việt hoá',x[3]=='VH'?'Có bản Việt hoá':x[3]||'Chưa có'],['Mã game',x[4]],['Ổ cứng',[d[0],d[1]].filter(Boolean).join(' · ')],['Thể loại',loai],['Nhà phát triển',npt],['Nhà phát hành',nph],['Năm phát hành',nam]].filter(r=>r[1]);
+ const rows=[['Máy',x[2]],['Việt hoá',x[3]=='VH'?'Có bản Việt hoá':x[3]||'Chưa có'],['Mã game',x[4]],['Ổ cứng',[d[0],d[1]].filter(Boolean).join(' · ')],['Thể loại',loai],['Nhà phát triển',npt],['Nhà phát hành',nph],['Năm phát hành',nam],
+  ['Điểm Metacritic',x[12]||''],['Thời lượng',tl?`Khoảng ${tl} giờ (cốt truyện chính)`:''],['Chơi chung 1 máy',x[10]>=2?`Tối đa ${x[10]} người`:x[10]==1?'Chơi 1 mình':''],['Chơi online',online],['Dung lượng',x[11]?`~${gb(x[11])}`:'']].filter(r=>r[1]);
  const same=G.filter(g=>g[0]==x[0]&&g!==x).slice(0,6);
  const text=[['Giới thiệu',gt],['Cốt truyện',cot],['Lối chơi',choi]].filter(r=>String(r[1]).trim());
+ const shots=String(anhChup).split(/\r?\n/).map(u=>u.trim()).filter(u=>/^https:\/\/\S+$/i.test(u));
  $('ct').innerHTML=`<section id="ct-hero">${img(x[6])?`<img id="ct-bg" src="${esc(img(x[6]))}" alt="">`:''}<div class="wrap">
   <a class="chip back" href="#${s.t?'ps5':'ps4'}">← Quay lại danh sách</a>
   <div class="ct-top"><div class="ct-cover">${cover(x)}</div><div>
-   <div class="ct-chips"><span class="p ${x[2]=='PS5'?'p5':''}">${esc(x[2])}</span>${x[3]?`<span class="tag">${esc(x[3]=='VH'?'Việt hoá':x[3])}</span>`:''}<span class="meta">${esc(x[4])}</span></div>
+   <div class="ct-chips"><span class="p ${x[2]=='PS5'?'p5':''}">${esc(x[2])}</span>${x[3]?`<span class="tag">${esc(x[3]=='VH'?'Việt hoá':x[3])}</span>`:''}${scoreBadge(x[12],'Metacritic ')}<span class="meta">${esc(x[4])}</span></div>
    <h1>${esc(x[1])}</h1>
-   <p class="ct-sub">${esc([loai,nam].filter(Boolean).join(' · ')||'Đang ở ổ '+d[0])}</p>
-   ${yt?`<button class="btn" id="play" data-yt="${esc(yt)}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"/></svg>Xem trailer</button>`:''}
+   <p class="ct-sub">${esc([loai,nam,tl?`~${tl} giờ`:'',x[10]>=2?`${x[10]} người chung máy`:''].filter(Boolean).join(' · ')||'Đang ở ổ '+d[0])}</p>
+   ${yt?`<button class="btn" data-yt="${esc(yt)}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"/></svg>Xem trailer</button>`:''}
   </div></div></div></section>
-  <div class="wrap ct-body"><article id="ct-text">${text.map(([t,v])=>`<h2>${t}</h2>${paras(v)}`).join('')||'<p class="none">Chưa có mô tả cho game này.</p>'}</article>
+  <div class="wrap ct-body"><article id="ct-text">${text.map(([t,v])=>`<h2>${t}</h2>${paras(v)}`).join('')||'<p class="none">Chưa có mô tả cho game này.</p>'}
+  ${shots.length?`<h2>Ảnh trong game</h2><div class="shots">${shots.map((u,i)=>`<button class="shot" data-ph="${esc(u)}" aria-label="Xem ảnh ${i+1}"><img src="${esc(u)}" alt="Ảnh trong game ${esc(x[1])} số ${i+1}" loading="lazy"></button>`).join('')}</div>`:''}</article>
   <aside><div class="box"><h3>Thông tin</h3><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
   ${same.length?`<h3 style="margin-top:28px">Cùng ổ ${esc(d[0])}</h3><div class="same">${same.map(g=>`<a href="#game-${esc(g[7])}">${cover(g)}${esc(g[1])}</a>`).join('')}</div>`:''}</aside></div>`;
  document.title=x[1]+' · Kho game PS4 PS5';
  document.body.classList.add('detail');scrollTo(0,0);
 }
-
 async function route(){
  const m=location.hash.match(/^#game-(\d+)$/),x=m&&G.find(g=>String(g[7])==m[1]);
  if(x)return showGame(x);
  const wasDetail=document.body.classList.contains('detail');
  document.body.classList.remove('detail');document.title='Kho game PS4 PS5';
- if(/^#ps[45]$/.test(location.hash)){const t=location.hash=='#ps5'?1:0;if(t!=s.t||!wasDetail){s.t=t;s.d=-1;backdrop()}}
+ if(/^#ps[45]$/.test(location.hash)){const t=location.hash=='#ps5'?1:0;if(t!=s.t||!wasDetail){s.t=t;s.d=-1;pickHero()}}
+ else if(wasDetail&&hero[0]&&T(hero[0][0])!=s.t)pickHero();
  draw();if(wasDetail)scrollTo(0,listY);
 }
 addEventListener('hashchange',route);
-
-// Trailer YouTube: chỉ tải video khi bấm nút
-document.addEventListener('click',e=>{const b=e.target.closest('#play');if(!b)return;
- $('tr-f').src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;$('tr').showModal()});
+// Trailer YouTube: chỉ tải video khi bấm nút. Ảnh chụp: mở to trong hộp thoại
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-yt]');if(b){$('tr-f').src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;$('tr').showModal();return}
+ const p=e.target.closest('[data-ph]');if(p){$('ph-i').src=p.dataset.ph;$('ph-i').alt=p.querySelector('img').alt;$('ph').showModal()}});
 $('tr-x').addEventListener('click',()=>$('tr').close());
+$('ph-x').addEventListener('click',()=>$('ph').close());
 $('tr').addEventListener('close',()=>{$('tr-f').src='about:blank'});
-$('tr').addEventListener('click',e=>{if(e.target==$('tr'))$('tr').close()});
-
-load().then(()=>{backdrop();route()})
+['tr','ph'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target==$(id))$(id).close()}));
+load().then(()=>{pickHero();route()})
  .catch(e=>{console.error(e);$('n').textContent='Không tải được danh sách game. Tải lại trang để thử lại.'});
 }
 </script></body></html>
