@@ -1,94 +1,153 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><title>Kho game PS4 PS5</title>
-<meta name="claude:search" content="Danh sách game PS4 và PS5 chia hai tab, mỗi tab một bảng xếp liền nhau theo từng ổ cứng, có cột ổ, ảnh bìa, máy, Việt hoá và mã game. Người xem tìm theo tên hoặc mã, lọc theo ổ và bản Việt hoá. Nền xanh PlayStation, bảng trắng. Game library, game collection list.">
+<meta name="claude:search" content="Thư viện game PS4 và PS5 dạng lưới ảnh bìa trên nền tối giống màn hình chính console, chia hai tab PS4 và PS5, mỗi tab nhóm game theo từng ổ cứng. Người xem tìm theo tên hoặc mã game, lọc theo ổ và bản Việt hoá. Game library, game shelf, collection grid.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#070b16">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1020);--ink:light-dark(#0d1526,#eef2fb);--dim:light-dark(#56607a,#a3aec8);--line:light-dark(#dfe4ef,#232d47);--top:light-dark(#0050c8,#06358c);--vh:light-dark(#c8102e,#ff7a88);--alt:light-dark(#f1f5fd,#111a30)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#070b16;--card:#141c33;--ink:#eef2fb;--dim:#9aa6c4;--line:#232d4a;--blue:#0a6cff;--vh:#ff4d6a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
-header,main{padding-inline:max(16px,calc(50vw - 590px))}
-header{background:var(--top);color:#fff;padding-block:28px 24px}
-h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:0 0 6px;font-weight:700}
-header p{margin:0 0 14px}
-#tabs{display:flex;gap:4px;margin:16px 0;border-bottom:2px solid #ffffff59}
-#tabs button{flex:0 1 200px;border:0;border-radius:8px 8px 0 0;background:none;color:#fff;font-size:20px;font-weight:700;padding:8px 20px}
-#tabs span{font-size:15px;font-weight:500;margin-left:4px}
-#tabs [aria-pressed=true]{background:#fff;color:#003e9e}
-#drives{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-button,input{font:inherit;min-height:44px;border-radius:8px;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(16px,4vw)}
+button,input{font:inherit;color:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 input{cursor:text}
-:focus-visible{outline:3px solid #ffc400;outline-offset:2px}
-#drives button{border:0;background:#ffffff24;color:#fff;text-align:left;padding:10px 12px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px}
-#drives b{font-weight:600}#drives span{font-size:13px;grid-column:1}#drives strong{font-size:24px;grid-area:1/2/3/3}
-#drives [aria-pressed=true]{background:#fff;color:#003e9e}
-main{padding-block:18px 48px}
-#bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-#q{flex:1 1 240px;border:1px solid var(--dim);background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px}
-#bar button{border:1px solid var(--dim);background:none;color:var(--ink);padding:0 14px}
-#bar [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#n{margin:0 0 8px;color:var(--dim);font-size:14px}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font-weight:600;font-size:14px;color:var(--dim);border-bottom:2px solid var(--ink)}
-th,td{padding:9px 10px;vertical-align:top}
-td{vertical-align:middle}
-.m{width:108px}.m img{display:block;width:88px;height:88px;object-fit:cover;object-position:50% 20%;border-radius:8px;background:var(--alt)}
-td{border-bottom:1px solid var(--line)}
-tr.odd td{background:var(--alt)}
-tr.first td{border-top:2px solid var(--ink)}
-.o{font-weight:600}.o small{display:block;font-weight:400;font-size:13px;color:var(--dim)}
-.g{font-weight:500}.v{font-weight:700;color:var(--vh)}.c,.i{color:var(--dim);font-variant-numeric:tabular-nums}
-.p5{display:inline-block;background:var(--top);color:#fff;border-radius:5px;padding:0 7px}
-.p4{display:inline-block;box-shadow:inset 0 0 0 1px var(--dim);border-radius:5px;padding:0 7px}
-@media(max-width:600px){#drives{grid-template-columns:repeat(2,minmax(0,1fr))}table,th{font-size:13px}th,td{padding:8px 4px}th:first-child,.i{display:none}.p4,.p5{padding:0 4px}.m{width:64px}.m img{width:56px;height:56px}}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+header{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(36px,6vw,72px) 28px}
+#bg{position:absolute;inset:-60px;z-index:-2;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;object-position:50% 25%;filter:blur(48px) saturate(1.4);opacity:.7}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px}
+#feat{position:relative;width:340px;height:260px}
+#feat img{position:absolute;top:30px;width:190px;height:190px;object-fit:cover;object-position:50% 20%;border-radius:16px;box-shadow:0 18px 40px #000c}
+#feat img:nth-child(1){left:0;transform:rotate(-8deg);opacity:.85}
+#feat img:nth-child(2){left:150px;transform:rotate(7deg);opacity:.85}
+#feat img:nth-child(3){left:72px;top:10px;width:210px;height:210px;z-index:1;box-shadow:0 0 0 3px #fff,0 24px 50px #000d}
+@media(max-width:860px){#feat{display:none}}
+header::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 85% 0%,#0a6cff55,transparent 60%),linear-gradient(180deg,#070b1633,#070b16 92%)}
+h1{margin:0;font-size:clamp(34px,5.5vw,56px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+#stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin:20px 0 28px}
+#stats div{display:grid}
+#stats b{font-size:clamp(26px,3.5vw,36px);font-weight:700;line-height:1.1}
+#stats span{color:var(--dim);font-size:14px}
+
+#tabs{display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:#ffffff14;backdrop-filter:blur(8px)}
+#tabs button{border:0;background:none;padding:0 26px;font-size:18px;font-weight:700}
+#tabs span{font-weight:500;font-size:14px;opacity:.75;margin-left:6px}
+#tabs [aria-pressed=true]{background:#fff;color:#0b1226}
+
+#bar{position:sticky;top:0;z-index:5;background:#070b16e6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+#bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px}
+#q{flex:1 1 240px;border:1px solid var(--line);background:#ffffff0d;padding:0 18px;font-size:16px}
+#q::placeholder{color:var(--dim)}
+.chip{border:1px solid var(--line);background:#ffffff0a;padding:0 16px;font-size:15px;white-space:nowrap}
+.chip:hover{border-color:#ffffff55}
+.chip[aria-pressed=true]{background:#fff;color:#0b1226;border-color:#fff}
+.chip.v[aria-pressed=true]{background:var(--vh);color:#fff;border-color:var(--vh)}
+.chip small{opacity:.7;margin-left:6px;font-size:13px}
+#drives{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+main{padding-bottom:64px}
+#n{color:var(--dim);font-size:14px;margin:18px 0 0}
+section{margin-top:36px}
+h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 16px;font-size:24px;font-weight:700}
+h2 span{font-size:14px;font-weight:500;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
+.card{margin:0}
+.cover{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 10px 28px #0009;transition:transform .2s,box-shadow .2s}
+.card:hover .cover{transform:translateY(-4px) scale(1.03);box-shadow:0 0 0 3px #fff,0 18px 40px #000b}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.noimg{display:grid;place-items:center;height:100%;padding:12px;text-align:center;font-weight:700;font-size:15px;color:var(--dim);background:linear-gradient(150deg,#1c2850,#0d1428)}
+.tag{position:absolute;left:8px;top:8px;background:var(--vh);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;box-shadow:0 2px 8px #0006}
+.card h3{margin:10px 0 3px;font-size:15px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+.p{border-radius:5px;padding:0 6px;font-weight:600;font-size:12px;box-shadow:inset 0 0 0 1px #ffffff40;color:var(--ink)}
+.p.p5{background:var(--blue);box-shadow:none;color:#fff}
+.empty{padding:48px 0;color:var(--dim);text-align:center}
+.empty button{margin-top:12px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding-block:24px}
+@media(max-width:600px){.tag{font-size:11px;padding:1px 6px;left:6px;top:6px}.grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:16px 12px}.card h3{font-size:14px}#tabs button{padding:0 18px}h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><h1>Kho game PS4 &amp; PS5</h1><div id="tabs" role="group" aria-label="Chọn máy"><button data-t="0">PS4 <span></span></button><button data-t="1">PS5 <span></span></button></div><p id="sum"></p><div id="drives"></div></header>
-<main><div id="bar"><input id="q" type="search" placeholder="Tìm tên game hoặc mã" aria-label="Tìm tên game hoặc mã">
-<button data-v="1">Có Việt hoá</button><button id="all">Xem tất cả</button></div>
-<p id="n" role="status"></p>
-<table><thead><tr><th>STT</th><th>Ổ</th><th>Ảnh</th><th>Game</th><th>Máy</th><th>Việt hoá</th><th>Mã game</th></tr></thead><tbody id="t"></tbody></table></main>
+<header><img id="bg" alt=""><div class="wrap"><div>
+ <h1>Kho game PS4 &amp; PS5</h1>
+ <div id="stats"><div><b id="s-game">…</b><span>game</span></div><div><b id="s-vh">…</b><span>có bản Việt hoá</span></div><div><b id="s-o">…</b><span>ổ cứng</span></div></div>
+ <div id="tabs" role="group" aria-label="Chọn máy"><button data-t="0">PS4<span></span></button><button data-t="1">PS5<span></span></button></div>
+</div><div id="feat" aria-hidden="true"></div></div></header>
+<div id="bar"><div class="wrap">
+ <input id="q" type="search" placeholder="Tìm tên game hoặc mã game" aria-label="Tìm tên game hoặc mã game">
+ <button class="chip v" id="vh" aria-pressed="false">Có Việt hoá</button>
+ <button class="chip" id="all">Xem tất cả</button>
+</div></div>
+<main class="wrap">
+ <div id="drives" role="group" aria-label="Lọc theo ổ"></div>
+ <p id="n" role="status">Đang tải danh sách game…</p>
+ <div id="list"></div>
+</main>
+<footer><div class="wrap" id="upd">Danh sách game cá nhân, cập nhật từ máy chủ.</div></footer>
 <script src="covers.js"></script>
 <script>
 {
 // Dữ liệu đọc từ data.json (xuất từ DB KhoGame bằng cap-nhat-web.ps1)
-let D=[],G=[]; // D: [tên ổ, dung lượng, đã đầy, số game, tab PS5?]; G: [ổ, tên game, máy, việt hoá, mã, tên gốc, ảnh]
+// D: [tên ổ, dung lượng, đã đầy, số game, tab PS5?]; G: [ổ, tên game, máy, việt hoá, mã, tên gốc, ảnh]
+let D=[],G=[];
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const plain=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/['’:]/g,'');
+const img=v=>/^https?:\/\//i.test(v)||/^anh\/[\w.-]+$/.test(v)?v:(v!==''&&IMG[+v])||''; // link ngoài, ảnh tải lên (anh/...) hoặc số ảnh trong covers.js
+const T=i=>D[i][4];
+let s={t:location.hash=='#ps5'?1:0,d:-1,v:false,q:''};
+
 async function load(){
  const r=await fetch('data.json?t='+Date.now());if(!r.ok)throw new Error('HTTP '+r.status);
+ const lm=r.headers.get('last-modified');
  const {o,game:g}=await r.json();
- D=o.filter(r=>r[0]).map(r=>[r[0],r[1],r[2]?1:0,0,r[3]=='PS5'?1:0]);
- G=g.filter(r=>r[1]).map(r=>{const k=r[0]||'Chưa rõ ổ';let i=D.findIndex(d=>d[0]==k);if(i<0)i=D.push([k,'',0,0,r[2]=='PS5'?1:0])-1;return [i,r[1],r[2],r[3],r[4],r[5],r[6]]});
+ D=o.filter(x=>x[0]).map(x=>[x[0],x[1],x[2]?1:0,0,x[3]=='PS5'?1:0]);
+ G=g.filter(x=>x[1]).map(x=>{const k=x[0]||'Chưa rõ ổ';let i=D.findIndex(d=>d[0]==k);if(i<0)i=D.push([k,'',0,0,x[2]=='PS5'?1:0])-1;return [i,x[1],x[2],x[3],x[4],x[5],x[6]]});
  G.sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1]));
- G.forEach(g=>D[g[0]][3]++);
+ G.forEach(x=>D[x[0]][3]++);
+ if(lm){const d=new Date(lm);if(!isNaN(d))$('upd').textContent=`Danh sách cập nhật lúc ${d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})} ngày ${d.toLocaleDateString('vi-VN')}.`}
 }
-const img=v=>/^https?:\/\//i.test(v)||/^anh\/[\w.-]+$/.test(v)?v:(v!==''&&IMG[+v])||''; // link ngoài, ảnh tải lên (anh/...) hoặc số ảnh trong covers.js
-const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/['’:]/g,'');
-const T=i=>D[i][4]; // cột Tab của tab "Ổ"
-let s={t:location.hash=='#ps5'?1:0,d:-1,v:false,q:''};
-const cnt=f=>G.filter(f).length;
+
+// Ảnh nền mờ ở đầu trang: lấy ảnh bìa một game có Việt hoá của tab đang xem
+function backdrop(){
+ const c=G.filter(x=>T(x[0])==s.t&&img(x[6])),vh=c.filter(x=>x[3]=='VH'),pool=(vh.length>=3?vh:c).slice();
+ const pick=[];while(pick.length<3&&pool.length)pick.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+ if(!pick.length){$('bg').removeAttribute('src');$('feat').innerHTML='';return}
+ $('bg').src=img(pick[pick.length-1][6]);
+ $('feat').innerHTML=pick.map(x=>`<img src="${esc(img(x[6]))}" alt="">`).join('');
+}
+
+function card(x){
+ const src=img(x[6]);
+ return `<figure class="card"><div class="cover">${src?`<img src="${esc(src)}" alt="Ảnh bìa ${esc(x[1])}" loading="lazy" width="240" height="240">`:`<div class="noimg">${esc(x[1])}</div>`}${x[3]?`<span class="tag">${esc(x[3]=='VH'?'Việt hoá':x[3])}</span>`:''}</div>`+
+  `<h3 title="${esc(x[1])}">${esc(x[1])}</h3><div class="meta"><span class="p ${x[2]=='PS5'?'p5':''}">${esc(x[2])}</span><span>${esc(x[4]||'Chưa có mã')}</span></div></figure>`;
+}
+
 function draw(){
  const q=plain(s.q.trim());
- const hit=g=>(!s.v||g[3]=='VH')&&(!q||plain(g[1]+' '+g[4]+' '+g[5]).includes(q));
- const A=G.filter(g=>T(g[0])==s.t),r=A.map((g,i)=>[g,i]).filter(([g])=>(s.d<0||g[0]==s.d)&&hit(g));
- $('sum').textContent=`${A.length} game, ${A.filter(g=>g[3]=='VH').length} game có bản Việt hoá.`;
- $('drives').innerHTML=D.map((d,i)=>T(i)!=s.t?'':`<button data-d="${i}"><b>${esc(d[0])}</b><span>${[d[1]||'Ổ trong máy',d[2]?'đã đầy':''].filter(Boolean).join(', ')}</span><strong>${d[3]}</strong></button>`).join('');
- document.querySelectorAll('[data-t]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.t==s.t);b.lastChild.textContent=`(${cnt(g=>T(g[0])==b.dataset.t&&hit(g))})`});
- let last=-1;
- $('t').innerHTML=r.map(([g,i])=>{const d=D[g[0]],f=g[0]!=last;last=g[0];
-  return `<tr class="${g[0]%2?'odd ':''}${f?'first':''}"><td class="i">${i+1}</td><td class="o">${esc(d[0])}<small>${d[1]}</small></td><td class="m">${img(g[6])?`<img src="${esc(img(g[6]))}" alt="Ảnh bìa ${esc(g[1])}" width="88" height="88" loading="lazy">`:''}</td><td class="g">${esc(g[1])}</td><td><span class="${g[2]=='PS5'?'p5':'p4'}">${g[2]}</span></td><td class="v">${esc(g[3])}</td><td class="c">${g[4]||'Chưa có'}</td></tr>`}).join('')||'<tr><td colspan="7">Không có game nào khớp. Bấm "Xem tất cả" để bỏ lọc.</td></tr>';
- $('n').textContent=`Đang hiện ${r.length} / ${A.length} game`;
- document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==s.d));
- document.querySelector('[data-v]').setAttribute('aria-pressed',s.v);
+ const hit=x=>(!s.v||x[3]=='VH')&&(!q||plain(x[1]+' '+x[4]+' '+x[5]).includes(q));
+ const A=G.filter(x=>T(x[0])==s.t),r=A.filter(x=>(s.d<0||x[0]==s.d)&&hit(x));
+ $('s-game').textContent=A.length;$('s-vh').textContent=A.filter(x=>x[3]=='VH').length;$('s-o').textContent=D.filter((d,i)=>T(i)==s.t).length;
+ document.querySelectorAll('[data-t]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.t==s.t);b.lastChild.textContent=G.filter(x=>T(x[0])==b.dataset.t&&hit(x)).length});
+ $('drives').innerHTML=`<button class="chip" data-d="-1" aria-pressed="${s.d<0}">Tất cả ổ</button>`+D.map((d,i)=>T(i)!=s.t?'':`<button class="chip" data-d="${i}" aria-pressed="${s.d==i}">${esc(d[0])}<small>${d[3]}</small></button>`).join('');
+ $('vh').setAttribute('aria-pressed',s.v);
+ $('n').textContent=r.length==A.length?`${A.length} game`:`Đang hiện ${r.length} / ${A.length} game`;
+ const groups=D.map((d,i)=>[d,i,r.filter(x=>x[0]==i)]).filter(([d,i,l])=>l.length);
+ $('list').innerHTML=groups.map(([d,i,l])=>`<section><h2>${esc(d[0])}<span>${esc([d[1]||'Ổ trong máy',d[2]?'đã đầy':'',d[3]+' game'].filter(Boolean).join(' · '))}</span></h2><div class="grid">${l.map(card).join('')}</div></section>`).join('')
+  ||'<div class="empty">Không có game nào khớp.<br><button class="chip" data-reset>Xem tất cả</button></div>';
 }
+
+function reset(){s={t:s.t,d:-1,v:false,q:''};$('q').value=''}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.t){s.t=+b.dataset.t;s.d=-1;try{history.replaceState(null,'',s.t?'#ps5':'#ps4')}catch{}}else if(b.dataset.d)s.d=s.d==b.dataset.d?-1:+b.dataset.d;else if(b.dataset.v)s.v=!s.v;else{s={t:s.t,d:-1,v:false,q:''};$('q').value=''}
+ if(b.dataset.t){if(s.t!=b.dataset.t){s.t=+b.dataset.t;s.d=-1;backdrop();try{history.replaceState(null,'',s.t?'#ps5':'#ps4')}catch{}}}
+ else if(b.dataset.d)s.d=+b.dataset.d;
+ else if(b.id=='vh')s.v=!s.v;
+ else if(b.id=='all'||'reset' in b.dataset)reset();
+ else return;
  const k=b.dataset.d;draw();if(k)document.querySelector(`[data-d="${k}"]`)?.focus()});
 $('q').addEventListener('input',e=>{s.q=e.target.value;draw()});
-const start=d=>{if(d&&'q' in d){s={...s,...d};$('q').value=s.q}draw()};
-addEventListener('hashchange',()=>{if(/^#ps[45]$/.test(location.hash)){s.t=location.hash=='#ps5'?1:0;s.d=-1;draw()}});
-$('n').textContent='Đang tải danh sách game…';
-load().then(()=>{const h=window.claude?.hot;h?.snapshot?.(()=>s);if(h?.ready)h.ready(start);else start(h?.data)})
+addEventListener('hashchange',()=>{if(/^#ps[45]$/.test(location.hash)){s.t=location.hash=='#ps5'?1:0;s.d=-1;backdrop();draw()}});
+
+load().then(()=>{backdrop();draw()})
  .catch(e=>{console.error(e);$('n').textContent='Không tải được danh sách game. Tải lại trang để thử lại.'});
 }
 </script></body></html>
