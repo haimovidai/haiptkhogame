@@ -61,7 +61,7 @@ async function load(){
  G.sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1]));
  G.forEach(g=>D[g[0]][3]++);
 }
-const img=v=>/^https?:\/\//i.test(v)?v:(v!==''&&IMG[+v])||'';
+const img=v=>/^https?:\/\//i.test(v)||/^anh\/[\w.-]+$/.test(v)?v:(v!==''&&IMG[+v])||''; // link ngoài, ảnh tải lên (anh/...) hoặc số ảnh trong covers.js
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/['’:]/g,'');
 const T=i=>D[i][4]; // cột Tab của tab "Ổ"
