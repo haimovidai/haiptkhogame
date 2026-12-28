@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Kho game PS4 PS5</title>
+<meta name="claude:search" content="Danh sách game PS4 và PS5 chia hai tab, mỗi tab một bảng xếp liền nhau theo từng ổ cứng, có cột ổ, ảnh bìa, máy, Việt hoá và mã game. Người xem tìm theo tên hoặc mã, lọc theo ổ và bản Việt hoá. Nền xanh PlayStation, bảng trắng. Game library, game collection list.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1020);--ink:light-dark(#0d1526,#eef2fb);--dim:light-dark(#56607a,#a3aec8);--line:light-dark(#dfe4ef,#232d47);--top:light-dark(#0050c8,#06358c);--vh:light-dark(#c8102e,#ff7a88);--alt:light-dark(#f1f5fd,#111a30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+header,main{padding-inline:max(16px,calc(50vw - 590px))}
+header{background:var(--top);color:#fff;padding-block:28px 24px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:0 0 6px;font-weight:700}
+header p{margin:0 0 14px}
+#tabs{display:flex;gap:4px;margin:16px 0;border-bottom:2px solid #ffffff59}
+#tabs button{flex:0 1 200px;border:0;border-radius:8px 8px 0 0;background:none;color:#fff;font-size:20px;font-weight:700;padding:8px 20px}
+#tabs span{font-size:15px;font-weight:500;margin-left:4px}
+#tabs [aria-pressed=true]{background:#fff;color:#003e9e}
+#drives{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+button,input{font:inherit;min-height:44px;border-radius:8px;cursor:pointer}
+input{cursor:text}
+:focus-visible{outline:3px solid #ffc400;outline-offset:2px}
+#drives button{border:0;background:#ffffff24;color:#fff;text-align:left;padding:10px 12px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px}
+#drives b{font-weight:600}#drives span{font-size:13px;grid-column:1}#drives strong{font-size:24px;grid-area:1/2/3/3}
+#drives [aria-pressed=true]{background:#fff;color:#003e9e}
+main{padding-block:18px 48px}
+#bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+#q{flex:1 1 240px;border:1px solid var(--dim);background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px}
+#bar button{border:1px solid var(--dim);background:none;color:var(--ink);padding:0 14px}
+#bar [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#n{margin:0 0 8px;color:var(--dim);font-size:14px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--dim);border-bottom:2px solid var(--ink)}
+th,td{padding:9px 10px;vertical-align:top}
+td{vertical-align:middle}
+.m{width:108px}.m img{display:block;width:88px;height:88px;object-fit:cover;object-position:50% 20%;border-radius:8px;background:var(--alt)}
+td{border-bottom:1px solid var(--line)}
+tr.odd td{background:var(--alt)}
+tr.first td{border-top:2px solid var(--ink)}
+.o{font-weight:600}.o small{display:block;font-weight:400;font-size:13px;color:var(--dim)}
+.g{font-weight:500}.v{font-weight:700;color:var(--vh)}.c,.i{color:var(--dim);font-variant-numeric:tabular-nums}
+.p5{display:inline-block;background:var(--top);color:#fff;border-radius:5px;padding:0 7px}
+.p4{display:inline-block;box-shadow:inset 0 0 0 1px var(--dim);border-radius:5px;padding:0 7px}
+@media(max-width:600px){#drives{grid-template-columns:repeat(2,minmax(0,1fr))}table,th{font-size:13px}th,td{padding:8px 4px}th:first-child,.i{display:none}.p4,.p5{padding:0 4px}.m{width:64px}.m img{width:56px;height:56px}}
+</style></head><body>
+<header><h1>Kho game PS4 &amp; PS5</h1><div id="tabs" role="group" aria-label="Chọn máy"><button data-t="0">PS4 <span></span></button><button data-t="1">PS5 <span></span></button></div><p id="sum"></p><div id="drives"></div></header>
+<main><div id="bar"><input id="q" type="search" placeholder="Tìm tên game hoặc mã" aria-label="Tìm tên game hoặc mã">
+<button data-v="1">Có Việt hoá</button><button id="all">Xem tất cả</button></div>
+<p id="n" role="status"></p>
+<table><thead><tr><th>STT</th><th>Ổ</th><th>Ảnh</th><th>Game</th><th>Máy</th><th>Việt hoá</th><th>Mã game</th></tr></thead><tbody id="t"></tbody></table></main>
+<script src="covers.js"></script>
+<script>
+{
+// Dữ liệu đọc từ data.json (xuất từ DB KhoGame bằng cap-nhat-web.ps1)
+let D=[],G=[]; // D: [tên ổ, dung lượng, đã đầy, số game, tab PS5?]; G: [ổ, tên game, máy, việt hoá, mã, tên gốc, ảnh]
+async function load(){
+ const r=await fetch('data.json?t='+Date.now());if(!r.ok)throw new Error('HTTP '+r.status);
+ const {o,game:g}=await r.json();
+ D=o.filter(r=>r[0]).map(r=>[r[0],r[1],r[2]?1:0,0,r[3]=='PS5'?1:0]);
+ G=g.filter(r=>r[1]).map(r=>{const k=r[0]||'Chưa rõ ổ';let i=D.findIndex(d=>d[0]==k);if(i<0)i=D.push([k,'',0,0,r[2]=='PS5'?1:0])-1;return [i,r[1],r[2],r[3],r[4],r[5],r[6]]});
+ G.sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1]));
+ G.forEach(g=>D[g[0]][3]++);
+}
+const img=v=>/^https?:\/\//i.test(v)?v:(v!==''&&IMG[+v])||'';
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/['’:]/g,'');
+const T=i=>D[i][4]; // cột Tab của tab "Ổ"
+let s={t:location.hash=='#ps5'?1:0,d:-1,v:false,q:''};
+const cnt=f=>G.filter(f).length;
+function draw(){
+ const q=plain(s.q.trim());
+ const hit=g=>(!s.v||g[3]=='VH')&&(!q||plain(g[1]+' '+g[4]+' '+g[5]).includes(q));
+ const A=G.filter(g=>T(g[0])==s.t),r=A.map((g,i)=>[g,i]).filter(([g])=>(s.d<0||g[0]==s.d)&&hit(g));
+ $('sum').textContent=`${A.length} game, ${A.filter(g=>g[3]=='VH').length} game có bản Việt hoá.`;
+ $('drives').innerHTML=D.map((d,i)=>T(i)!=s.t?'':`<button data-d="${i}"><b>${esc(d[0])}</b><span>${[d[1]||'Ổ trong máy',d[2]?'đã đầy':''].filter(Boolean).join(', ')}</span><strong>${d[3]}</strong></button>`).join('');
+ document.querySelectorAll('[data-t]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.t==s.t);b.lastChild.textContent=`(${cnt(g=>T(g[0])==b.dataset.t&&hit(g))})`});
+ let last=-1;
+ $('t').innerHTML=r.map(([g,i])=>{const d=D[g[0]],f=g[0]!=last;last=g[0];
+  return `<tr class="${g[0]%2?'odd ':''}${f?'first':''}"><td class="i">${i+1}</td><td class="o">${esc(d[0])}<small>${d[1]}</small></td><td class="m">${img(g[6])?`<img src="${esc(img(g[6]))}" alt="Ảnh bìa ${esc(g[1])}" width="88" height="88" loading="lazy">`:''}</td><td class="g">${esc(g[1])}</td><td><span class="${g[2]=='PS5'?'p5':'p4'}">${g[2]}</span></td><td class="v">${esc(g[3])}</td><td class="c">${g[4]||'Chưa có'}</td></tr>`}).join('')||'<tr><td colspan="7">Không có game nào khớp. Bấm "Xem tất cả" để bỏ lọc.</td></tr>';
+ $('n').textContent=`Đang hiện ${r.length} / ${A.length} game`;
+ document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==s.d));
+ document.querySelector('[data-v]').setAttribute('aria-pressed',s.v);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t){s.t=+b.dataset.t;s.d=-1;try{history.replaceState(null,'',s.t?'#ps5':'#ps4')}catch{}}else if(b.dataset.d)s.d=s.d==b.dataset.d?-1:+b.dataset.d;else if(b.dataset.v)s.v=!s.v;else{s={t:s.t,d:-1,v:false,q:''};$('q').value=''}
+ const k=b.dataset.d;draw();if(k)document.querySelector(`[data-d="${k}"]`)?.focus()});
+$('q').addEventListener('input',e=>{s.q=e.target.value;draw()});
+const start=d=>{if(d&&'q' in d){s={...s,...d};$('q').value=s.q}draw()};
+addEventListener('hashchange',()=>{if(/^#ps[45]$/.test(location.hash)){s.t=location.hash=='#ps5'?1:0;s.d=-1;draw()}});
+$('n').textContent='Đang tải danh sách game…';
+load().then(()=>{const h=window.claude?.hot;h?.snapshot?.(()=>s);if(h?.ready)h.ready(start);else start(h?.data)})
+ .catch(e=>{console.error(e);$('n').textContent='Không tải được danh sách game. Tải lại trang để thử lại.'});
+}
+</script></body></html>
