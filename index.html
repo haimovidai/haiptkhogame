@@ -9,7 +9,7 @@
 :root{color-scheme:dark;--bg:#070b16;--card:#141c33;--panel:#0e1529;--ink:#eef2fb;--dim:#9aa6c4;--line:#232d4a;--blue:#0a6cff;--vh:#ff4d6a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
-.wrap{max-width:2200px;margin-inline:auto;padding-inline:max(16px,4vw)}
+.wrap{max-width:1500px;margin-inline:auto;padding-inline:max(16px,4vw)}
 button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 input{cursor:text}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -24,7 +24,7 @@ h1{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.1;font-weight:800;let
 #tabs button{border:0;background:none;padding:0 26px;font-size:18px;font-weight:700}
 #tabs span{font-weight:500;font-size:14px;opacity:.75;margin-left:6px}
 #tabs [aria-pressed=true]{background:#fff;color:#0b1226}
-#hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center;min-height:300px}
+#hero{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(24px,4vw,56px);align-items:center;min-height:300px}
 #hero.fade{animation:fade .5s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .eyebrow{margin:0 0 10px;color:var(--dim);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
@@ -35,6 +35,14 @@ h1{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.1;font-weight:800;let
 .hero-cover{display:block;border-radius:20px}
 .hero-cover img{display:block;width:clamp(200px,24vw,300px);aspect-ratio:1;object-fit:cover;object-position:50% 20%;border-radius:20px;box-shadow:0 0 0 1px #ffffff33,0 30px 70px #000d}
 .hero-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;margin-top:28px}
+.thumbs{display:flex;flex-direction:column;gap:10px}
+.thumbs button{width:52px;height:52px;min-height:0;padding:0;border:0;border-radius:10px;overflow:hidden;opacity:.45;background:var(--card);transition:opacity .2s,transform .2s}
+.thumbs button:hover{opacity:.85}
+.thumbs [aria-current=true]{opacity:1;box-shadow:0 0 0 2px #fff;transform:scale(1.06)}
+.thumbs img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+@media(max-width:1100px){.thumbs{display:none}}
+@media(min-width:1101px){.hero-foot #dots{display:none}}
+#stats{margin-left:auto}
 #dots{display:flex;gap:2px}
 #dots button{width:32px;min-height:32px;padding:0;border:0;background:none;display:grid;place-items:center}
 #dots button::before{content:"";width:8px;height:8px;border-radius:99px;background:#ffffff66;transition:width .3s,background .3s}
@@ -60,8 +68,8 @@ h1{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.1;font-weight:800;let
 #dice{background:#ffffff1a}
 #genres{display:flex;gap:8px;overflow-x:auto;padding-block:0 12px;scrollbar-width:none}
 #genres::-webkit-scrollbar{display:none}
-#genres .chip{min-height:38px;font-size:14px;padding:0 14px}
-@media(max-width:600px){#bar{position:static}}
+#genres .chip{flex:none;min-height:38px;font-size:14px;padding:0 14px}
+@media(max-width:600px){#bar{position:static}#bar #genres{flex-wrap:nowrap}}
 
 /* ---------- Kệ game cuộn ngang ---------- */
 main{padding-bottom:64px}
@@ -151,8 +159,23 @@ dialog.pop>button{position:absolute;right:10px;top:10px;min-height:40px;border:0
 @media(max-width:860px){.ct-body{grid-template-columns:minmax(0,1fr);gap:32px}}
 @media(max-width:600px){.ct-top{grid-template-columns:minmax(0,1fr);gap:20px}.ct-cover{width:160px}}
 @media(max-width:600px){.tag,.sc{font-size:11px;padding:1px 6px;top:6px}.tag{left:6px}.sc{right:6px;min-width:26px}.grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:16px 12px}.row{grid-auto-columns:118px;gap:12px}.card h3{font-size:14px}#tabs button{padding:0 18px}h2{font-size:20px}}
-@media(min-width:1600px){.grid{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:26px 22px}.row{grid-auto-columns:clamp(172px,10vw,200px);gap:22px}.hero-cover img{width:340px}#hero h2{font-size:60px}.hero-gt{font-size:17px}#drives{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
-@media(min-width:2000px){.grid{grid-template-columns:repeat(auto-fill,minmax(204px,1fr))}.row{grid-auto-columns:212px;gap:24px}.hero-cover img{width:380px}#hero{min-height:380px}#hero h2{font-size:68px}.hero-gt{font-size:18px;max-width:70ch}}
+/* Màn rộng: thêm cột Tổng quan kho bên phải */
+#side{display:none;position:sticky;top:150px;margin-top:36px;max-height:calc(100vh - 170px);overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}
+#side .box{margin-bottom:14px;padding:18px 20px}
+#side h3{font-size:16px}
+.ring{display:flex;align-items:center;gap:16px}
+.ring i{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:radial-gradient(closest-side,var(--panel) 74%,transparent 75%),conic-gradient(var(--vh) calc(var(--p)*1%),#ffffff1a 0)}
+.ring b{font-size:18px}.ring span{color:var(--dim);font-size:14px}.ring span b{color:var(--ink);font-size:16px}
+.bars button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;min-height:0;padding:6px 8px;margin:0 -8px;border:0;border-radius:8px;background:none;text-align:left;font-size:14px;width:calc(100% + 16px)}
+.bars button:hover,.bars [aria-pressed=true]{background:#ffffff10}
+.bars small{color:var(--dim)}.bars .meter{grid-column:1/-1;margin:2px 0 0}
+.big{margin:0;font-size:22px;font-weight:700}.big small{font-size:14px;color:var(--dim);font-weight:500}
+#side .dim{margin:8px 0 0;color:var(--dim);font-size:13px}
+.mini a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;color:inherit;text-decoration:none;font-size:14px;line-height:1.3}
+.mini a:hover span{text-decoration:underline}
+.mini img,.mini .noimg{width:44px;height:44px;border-radius:8px;object-fit:cover;object-position:50% 20%;display:block}
+.mini .sc{position:static;box-shadow:none}
+@media(min-width:1800px){.wrap{max-width:1960px}main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start}#side{display:block}.hero-cover img{width:340px}.thumbs button{width:60px;height:60px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <header><img id="bg" alt=""><div class="wrap">
@@ -170,12 +193,12 @@ dialog.pop>button{position:absolute;right:10px;top:10px;min-height:40px;border:0
  <button class="chip" id="dice" title="Chọn ngẫu nhiên trong các game đang hiện">🎲 Chơi gì đây?</button>
  <button class="chip" id="all">Xem tất cả</button>
 </div><div class="wrap" id="genres" role="group" aria-label="Lọc theo thể loại"></div></div>
-<main class="wrap">
+<main class="wrap"><div>
  <div id="shelves"></div>
  <section id="sec-drives"><h2>Ổ cứng</h2><div id="drives" role="group" aria-label="Lọc theo ổ"></div></section>
  <p id="n" role="status">Đang tải danh sách game…</p>
  <div id="list"></div>
-</main>
+</div><aside id="side" aria-label="Tổng quan kho"></aside></main>
 <div id="ct"></div>
 <dialog id="tr" class="pop" aria-label="Trailer"><button id="tr-x">Đóng ✕</button><iframe id="tr-f" title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></dialog>
 <dialog id="ph" class="pop" aria-label="Ảnh trong game"><button id="ph-x">Đóng ✕</button><img id="ph-i" alt=""></dialog>
@@ -238,6 +261,7 @@ function showHero(){
   <div class="hero-sub"><span class="p ${x[2]=='PS5'?'p5':''}">${esc(x[2])}</span>${x[3]?`<span class="tag">${esc(x[3]=='VH'?'Việt hoá':x[3])}</span>`:''}${scoreBadge(x[12],'Metacritic ')}<span>${esc([x[8],x[9]||''].filter(Boolean).join(' · '))}</span></div>
   <p class="hero-gt" id="hero-gt"></p>
   <div class="hero-btn"><a class="btn" href="${href}">Xem chi tiết</a><span id="hero-tr"></span><button class="btn ghost" data-dice>🎲 Chơi gì đây?</button></div></div>
+  ${hero.length>1?`<div class="thumbs" role="group" aria-label="Tiếp theo">${hero.map((g,i)=>`<button data-h="${i}" aria-label="${esc(g[1])}" aria-current="${i==hi}"><img src="${esc(img(g[6]))}" alt=""></button>`).join('')}</div>`:''}
   <a class="hero-cover" href="${href}" tabindex="-1"><img src="${esc(img(x[6]))}" alt="Ảnh bìa ${esc(x[1])}"></a>`;
  const el=$('hero');el.classList.remove('fade');void el.offsetWidth;el.classList.add('fade');
  chiTiet().then(m=>{if(hero[hi]!==x)return;const c=m.get(String(x[7]))||[],yt=ytId(c[8]||'');
@@ -282,6 +306,21 @@ function driveCard(d,i,on){
   `${pct?`<i class="meter${d[2]||pct>=90?' full':''}"><i style="width:${pct.toFixed(1)}%"></i></i>`:''}<small>${esc(note)}</small></button>`;
 }
 
+// ---------- Cột Tổng quan kho (chỉ hiện ở màn từ 1800px) ----------
+function side(A){
+ const vh=A.filter(x=>x[3]=='VH').length,p=A.length?Math.round(vh/A.length*100):0;
+ const nh=NHOM.map(([n],i)=>[i,n,A.filter(x=>x[14].includes(i)).length]).filter(r=>r[2]).sort((a,b)=>b[2]-a[2]).slice(0,6),mx=nh[0]?.[2]||1;
+ // Dung lượng: ổ đã đầy tính bằng cả dung lượng ổ, ổ khác cộng GB các game (ước tính); ổ trong máy không ghi dung lượng thì bỏ qua
+ let used=0,cap=0;const day=[];
+ D.forEach((d,i)=>{if(T(i)!=s.t)return;const c=capGB(d[1]),u=G.filter(x=>x[0]==i).reduce((a,x)=>a+x[11],0);
+  if(c){cap+=c;used+=d[2]?c:Math.min(u,c)}if(d[2]||(c&&u/c>=.85))day.push(d[0])});
+ const top=A.filter(x=>x[12]).sort(SORT.diem).slice(0,5);
+ return `<div class="box"><h3>Việt hoá</h3><div class="ring"><i style="--p:${p}"><b>${p}%</b></i><span><b>${vh}/${A.length}</b> game<br>có bản Việt hoá</span></div></div>
+ <div class="box"><h3>Thể loại nhiều nhất</h3><div class="bars">${nh.map(([i,n,k])=>`<button data-g="${i}" aria-pressed="${s.g==i}"><span>${esc(n)}</span><small>${k}</small><i class="meter"><i style="width:${(k/mx*100).toFixed(1)}%"></i></i></button>`).join('')}</div></div>
+ <div class="box"><h3>Dung lượng ${s.t?'PS5':'PS4'}</h3>${cap?`<p class="big">~${gb(used)} <small>/ ${gb(cap)}</small></p><i class="meter${used/cap>=.9?' full':''}"><i style="width:${Math.min(100,used/cap*100).toFixed(1)}%"></i></i>`:''}<p class="dim">${day.length?'Đã đầy / sắp đầy: '+esc(day.join(', ')):'Các ổ đều còn chỗ trống.'}</p></div>
+ <div class="box"><h3>Điểm cao nhất</h3><div class="mini">${top.map(x=>`<a href="#game-${esc(x[7])}">${img(x[6])?`<img src="${esc(img(x[6]))}" alt="" loading="lazy">`:'<span class="noimg"></span>'}<span>${esc(x[1])}</span>${scoreBadge(x[12])}</a>`).join('')}</div></div>`;
+}
+
 function current(){
  const q=plain(s.q.trim());
  const hit=x=>(!s.v||x[3]=='VH')&&(!s.c||x[10]>=2)&&(s.g<0||x[14].includes(s.g))&&(!q||plain(x[1]+' '+x[4]+' '+x[5]).includes(q));
@@ -297,6 +336,7 @@ function draw(){
  $('vh').setAttribute('aria-pressed',s.v);$('cc').setAttribute('aria-pressed',s.c);$('sort').value=s.o;
  const loc=s.q.trim()||s.v||s.c||s.g>=0||s.d>=0||s.o!='o';
  $('shelves').innerHTML=loc?'':shelves(A);
+ $('side').innerHTML=side(A);
  $('n').textContent=r.length==A.length?`${A.length} game`:`Đang hiện ${r.length} / ${A.length} game`;
  let html;
  if(s.o=='o'){
